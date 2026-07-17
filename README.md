@@ -31,6 +31,7 @@ and it works — there is no domain-specific branding or logic anywhere in the c
 - [Monitoring strategy](#monitoring-strategy)
 - [Roadmap](#roadmap)
 - [Future improvements](#future-improvements)
+- [License](#license)
 
 ---
 
@@ -261,6 +262,10 @@ cost, evaluation scores, timestamp, request id) for complete observability.
 - Response cost/latency budgets and alerting
 - Multi-tenant corpora and per-tenant indexes
 - Prompt A/B testing tied to experiment tracking
+
+## License
+
+Released under the [MIT License](LICENSE) © 2026 Vishal Gopalkrishna.
 
 ---
 
