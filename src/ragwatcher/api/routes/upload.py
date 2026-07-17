@@ -2,25 +2,38 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, File, UploadFile
 
-from ragwatcher.core.dependencies import get_document_parser
-from ragwatcher.core.exceptions import NotImplementedYetError
+from ragwatcher.config.settings import get_settings
+from ragwatcher.core.dependencies import get_ingestion_service
+from ragwatcher.core.exceptions import IngestionError
 from ragwatcher.schemas.documents import UploadResponse
-from ragwatcher.services.document_parser import DocumentParser
+from ragwatcher.services.ingestion_service import IngestionService
 
 router = APIRouter(prefix="/upload", tags=["upload"])
 
 
 @router.post("", response_model=UploadResponse, summary="Upload a document")
 async def upload(
-    _parser: Annotated[DocumentParser, Depends(get_document_parser)],
+    service: Annotated[IngestionService, Depends(get_ingestion_service)],
     file: Annotated[UploadFile, File(description="A document to ingest")],
 ) -> UploadResponse:
-    """Accept a document and kick off ingestion.
+    """Persist the uploaded file to the corpus, then parse -> chunk -> embed -> store."""
+    filename = Path(file.filename or "upload").name
+    dataset_dir = Path(get_settings().dataset_dir)
+    dataset_dir.mkdir(parents=True, exist_ok=True)
+    target = dataset_dir / filename
+    target.write_bytes(await file.read())
 
-    TODO: persist the file, parse -> chunk -> embed -> store, and return the id.
-    """
-    raise NotImplementedYetError("Document upload/ingestion is scaffolded but not implemented yet.")
+    result = service.ingest_file(target)
+    if result is None:
+        raise IngestionError(f"Could not ingest {filename}")
+
+    return UploadResponse(
+        document_id=result.document_id,
+        filename=result.filename,
+        status="skipped" if result.skipped else "completed",
+    )

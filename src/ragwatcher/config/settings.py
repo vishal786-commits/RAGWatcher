@@ -57,6 +57,7 @@ class Settings(BaseSettings):
     pinecone_index: str = "ragwatcher"
     pinecone_cloud: str = "aws"
     pinecone_region: str = "us-east-1"
+    pinecone_metric: str = "cosine"
 
     # --- Retrieval / chunking defaults -----------------------------------
     chunk_size: int = Field(default=1000, ge=1)

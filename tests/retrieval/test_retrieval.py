@@ -2,22 +2,50 @@
 
 from __future__ import annotations
 
-import pytest
-
-from ragwatcher.core.exceptions import NotImplementedYetError
-from ragwatcher.core.types import Chunk, RetrievedChunk
+from ragwatcher.core.types import Chunk, RetrievedChunk, Vector
 from ragwatcher.reranking.noop import NoopReranker
 from ragwatcher.retrieval.dense import DenseRetriever
-from ragwatcher.services.pinecone_service import PineconeService
 
 
-def test_dense_retriever_scaffolded() -> None:
-    # Provider/store are constructed lazily; retrieve is the placeholder.
-    from ragwatcher.embeddings.openai_provider import OpenAIEmbeddingProvider
+class _FakeEmbedder:
+    @property
+    def dimension(self) -> int:
+        return 3
 
-    retriever = DenseRetriever(OpenAIEmbeddingProvider(), PineconeService())
-    with pytest.raises(NotImplementedYetError):
-        retriever.retrieve("q", top_k=5)
+    def embed_texts(self, texts: list[str]) -> list[Vector]:
+        return [[0.0, 0.0, 0.0] for _ in texts]
+
+    def embed_query(self, text: str) -> Vector:
+        return [0.1, 0.2, 0.3]
+
+
+class _FakeStore:
+    def __init__(self) -> None:
+        self.received: tuple[Vector, int] | None = None
+
+    def upsert(self, chunks: list[Chunk]) -> int:
+        return len(chunks)
+
+    def query(self, vector: Vector, top_k: int) -> list[RetrievedChunk]:
+        self.received = (vector, top_k)
+        return [
+            RetrievedChunk(
+                chunk=Chunk(id="c1", document_id="d1", text="hit", index=0),
+                score=0.9,
+                rank=0,
+            )
+        ]
+
+
+def test_dense_retriever_embeds_then_queries() -> None:
+    store = _FakeStore()
+    retriever = DenseRetriever(_FakeEmbedder(), store)
+
+    results = retriever.retrieve("q", top_k=5)
+
+    assert store.received == ([0.1, 0.2, 0.3], 5)
+    assert [rc.chunk.id for rc in results] == ["c1"]
+    assert results[0].score == 0.9
 
 
 def test_noop_reranker_preserves_order_and_truncates() -> None:
