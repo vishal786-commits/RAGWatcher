@@ -5,7 +5,6 @@ from __future__ import annotations
 from ragwatcher.chunking.base import BaseChunker
 from ragwatcher.chunking.recursive import RecursiveChunker
 from ragwatcher.config.settings import get_settings
-from ragwatcher.core.exceptions import NotImplementedYetError
 from ragwatcher.core.types import Chunk, Document
 from ragwatcher.logging import get_logger
 
@@ -27,10 +26,10 @@ class ChunkService:
         return self._chunker.chunk(document)
 
     def generate_metadata(self, chunk: Chunk) -> dict[str, object]:
-        """Derive per-chunk metadata (section, position, source).
-
-        TODO: implement metadata extraction.
-        """
-        raise NotImplementedYetError(
-            "ChunkService.generate_metadata is scaffolded but not implemented yet."
-        )
+        """Derive per-chunk metadata (source, position) for the vector store."""
+        return {
+            "document_id": chunk.document_id,
+            "chunk_index": chunk.index,
+            "source": chunk.metadata.get("source", ""),
+            "token_count": chunk.metadata.get("token_count", 0),
+        }

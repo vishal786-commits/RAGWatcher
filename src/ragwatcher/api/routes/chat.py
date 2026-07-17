@@ -18,14 +18,10 @@ def chat(
     payload: ChatRequest,
     service: Annotated[ChatService, Depends(get_chat_service)],
 ) -> ChatResponse:
-    """Answer a question over the knowledge base.
-
-    TODO: map the pipeline result to :class:`ChatResponse`. Underlying components
-    are placeholders, so this currently returns HTTP 501 from the pipeline.
-    """
+    """Answer a question over the knowledge base via the RAG pipeline."""
     context = service.answer(payload.question, evaluate=payload.evaluate)
     generation = context.generation
-    assert generation is not None  # pragma: no cover - unreachable until implemented
+    assert generation is not None  # the generate stage always populates this on success
     return ChatResponse(
         request_id=context.request_id,
         question=context.question,

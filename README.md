@@ -10,9 +10,11 @@ benchmarking, built with clean, modular, strictly-typed software engineering.
 It is completely generic. Point it at any folder of documents (`RAGWATCHER_DATASET_DIR`)
 and it works — there is no domain-specific branding or logic anywhere in the codebase.
 
-> **Status:** architecture scaffold. Every module, interface and route exists and
-> the application boots; most business logic is intentionally left as typed
-> placeholders (`NotImplementedYetError` / neutral stubs) to be filled in phase by phase.
+> **Status:** the ingestion → embed → store pipeline and query-time retrieval /
+> generation are implemented on a LangChain + LangGraph stack (see
+> [Implementation stack](#architecture)). Evaluation, monitoring, experiments and
+> benchmarking remain typed placeholders (`NotImplementedYetError` / neutral stubs)
+> to be filled in phase by phase.
 
 ---
 
@@ -76,6 +78,18 @@ The design favours **scalability, testability and extensibility**: every swappab
 component (embeddings, retrieval, reranking, generation, evaluators) is defined by
 a `Protocol` in `core/interfaces.py` and injected via FastAPI dependencies, so
 implementations can be replaced without touching orchestration.
+
+**Implementation stack.** The concrete pipeline components are built on
+**LangChain** and **LangGraph**, kept *behind* the `Protocol` interfaces so the API,
+persistence, evaluation and monitoring layers stay framework-agnostic:
+
+- Ingestion/chunking — `PyPDFLoader` + `RecursiveCharacterTextSplitter`
+- Embeddings — `langchain-openai` `OpenAIEmbeddings`
+- Vector store — `langchain-pinecone` `PineconeVectorStore` (index creation via the raw `pinecone` SDK)
+- Generation — `langchain-openai` `ChatOpenAI`
+- Query orchestration — a LangGraph `StateGraph` inside `core/pipeline.py`
+  (`retrieve → rerank → build context → generate → evaluate`), which still returns a
+  framework-agnostic `PipelineContext` for observability.
 
 ## RAG pipeline
 
@@ -225,11 +239,13 @@ cost, evaluation scores, timestamp, request id) for complete observability.
 
 ## Roadmap
 
-- [ ] Implement PDF parsing + cleaning (`ingestion`)
-- [ ] Implement recursive chunking + metadata (`chunking`)
-- [ ] Wire OpenAI embeddings + Pinecone upsert/query (`embeddings`, `services/pinecone_service`)
-- [ ] Implement dense retrieval + context building (`retrieval`)
-- [ ] Wire OpenAI Responses generation with citations (`generation`)
+- [x] Implement PDF parsing + cleaning (`ingestion`) — LangChain `PyPDFLoader`
+- [x] Implement recursive chunking + metadata (`chunking`) — `RecursiveCharacterTextSplitter`
+- [x] Wire OpenAI embeddings + Pinecone upsert/query (`embeddings`, `services/pinecone_service`)
+- [x] Implement dense retrieval + context building (`retrieval`)
+- [x] Ingestion orchestrator + SQLite persistence (`services/ingestion_service`, `scripts/ingest.py`)
+- [x] LangGraph query orchestration (`core/pipeline`)
+- [x] Wire OpenAI generation (`generation`) — `ChatOpenAI` (citations still pending)
 - [ ] Implement evaluation scoring across layers
 - [ ] Populate monitoring/analytics aggregations
 - [ ] Experiment runner + benchmark runner execution

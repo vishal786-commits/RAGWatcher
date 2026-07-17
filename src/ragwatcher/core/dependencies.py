@@ -20,6 +20,7 @@ from ragwatcher.services.embedding_service import EmbeddingService
 from ragwatcher.services.evaluation_service import EvaluationService
 from ragwatcher.services.experiment_service import ExperimentService
 from ragwatcher.services.generation_service import GenerationService
+from ragwatcher.services.ingestion_service import IngestionService
 from ragwatcher.services.monitoring_service import MonitoringService
 from ragwatcher.services.pinecone_service import PineconeService
 
@@ -49,6 +50,17 @@ def get_pinecone_service() -> PineconeService:
     return PineconeService()
 
 
+def get_retriever() -> DenseRetriever:
+    """Provide a :class:`DenseRetriever` sharing one embedding provider."""
+    embedder = OpenAIEmbeddingProvider()
+    return DenseRetriever(embedder=embedder, vector_store=PineconeService(embeddings=embedder))
+
+
+def get_ingestion_service() -> IngestionService:
+    """Provide an :class:`IngestionService`."""
+    return IngestionService()
+
+
 def get_generation_service() -> GenerationService:
     """Provide a :class:`GenerationService`."""
     return GenerationService()
@@ -76,8 +88,4 @@ def get_experiment_service() -> ExperimentService:
 
 def get_chat_service() -> ChatService:
     """Provide a fully-wired :class:`ChatService`."""
-    retriever = DenseRetriever(
-        embedder=OpenAIEmbeddingProvider(),
-        vector_store=PineconeService(),
-    )
-    return ChatService(retriever=retriever, reranker=NoopReranker())
+    return ChatService(retriever=get_retriever(), reranker=NoopReranker())
