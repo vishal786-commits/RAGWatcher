@@ -1,0 +1,23 @@
+{
+  "name": "example",
+  "cases": [
+    {
+      "question": "What is the process for submitting a formal complaint?",
+      "expected_answer": "",
+      "expected_documents": [],
+      "expected_citations": [],
+      "category": "process",
+      "difficulty": "easy",
+      "ground_truth": {}
+    },
+    {
+      "question": "Which policy covers data retention periods?",
+      "expected_answer": "",
+      "expected_documents": [],
+      "expected_citations": [],
+      "category": "lookup",
+      "difficulty": "medium",
+      "ground_truth": {}
+    }
+  ]
+}

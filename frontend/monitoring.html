@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RAGWatcher — Monitoring</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <p class="subtle">
+        Live platform health and quality: latency, cost, faithfulness, retrieval
+        scores, error rates and document usage.
+      </p>
+      <div id="stats" class="grid"></div>
+      <div class="notice">
+        Aggregations return empty structures until request traces accumulate.
+      </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+      renderLayout("monitoring", "Monitoring");
+      dashboard.loadMonitoring();
+    </script>
+  </body>
+</html>

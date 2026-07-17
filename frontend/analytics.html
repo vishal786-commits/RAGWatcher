@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RAGWatcher — Analytics</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <p class="subtle">Usage insights across queries and documents.</p>
+      <div id="stats" class="grid"></div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+      renderLayout("analytics", "Analytics");
+      dashboard.loadAnalytics();
+    </script>
+  </body>
+</html>

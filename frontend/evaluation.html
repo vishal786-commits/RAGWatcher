@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RAGWatcher — Evaluation</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <p class="subtle">
+        Ten evaluation layers: retrieval, generation, end-to-end, RAGAs,
+        operational, monitoring, experiments, benchmarking, human, observability.
+      </p>
+      <div class="section-title">Registered metrics</div>
+      <div id="metrics" class="card"></div>
+      <div class="notice">
+        Metric interfaces exist across all layers; scoring implementations are
+        placeholders returning neutral results until wired up.
+      </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+      renderLayout("evaluation", "Evaluation Dashboard");
+      dashboard.loadEvaluationMetrics();
+    </script>
+  </body>
+</html>

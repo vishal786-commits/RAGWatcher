@@ -1,0 +1,39 @@
+# RAGWatcher local orchestration.
+# The Postgres service is present but commented out: switch the app's
+# RAGWATCHER_DATABASE_URL to it to migrate off SQLite with no code changes.
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      RAGWATCHER_ENVIRONMENT: development
+      RAGWATCHER_LOG_FORMAT: json
+      RAGWATCHER_DATABASE_URL: sqlite:////app/data/ragwatcher.db
+      RAGWATCHER_DATASET_DIR: /app/dataset
+      # RAGWATCHER_DATABASE_URL: postgresql+psycopg://ragwatcher:ragwatcher@db:5432/ragwatcher
+    env_file:
+      - .env
+    volumes:
+      - ./dataset:/app/dataset:ro
+      - ragwatcher_data:/app/data
+    # depends_on:
+    #   - db
+
+  # db:
+  #   image: postgres:16-alpine
+  #   environment:
+  #     POSTGRES_USER: ragwatcher
+  #     POSTGRES_PASSWORD: ragwatcher
+  #     POSTGRES_DB: ragwatcher
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - ragwatcher_pg:/var/lib/postgresql/data
+
+volumes:
+  ragwatcher_data:
+  # ragwatcher_pg:

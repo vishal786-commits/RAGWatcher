@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RAGWatcher — Home</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <p class="subtle">
+        An enterprise-grade Retrieval Augmented Generation platform. The chatbot is
+        one small feature — the real product is the RAG infrastructure: evaluation,
+        observability, monitoring and experiment tracking.
+      </p>
+
+      <div class="section-title">Platform capabilities</div>
+      <div class="grid">
+        <div class="card"><h3>Retrieval</h3><div class="stat small">Dense + Hybrid</div></div>
+        <div class="card"><h3>Evaluation</h3><div class="stat small">10 layers</div></div>
+        <div class="card"><h3>Monitoring</h3><div class="stat small">Live metrics</div></div>
+        <div class="card"><h3>Experiments</h3><div class="stat small">Tracked</div></div>
+        <div class="card"><h3>Benchmarks</h3><div class="stat small">Ground truth</div></div>
+        <div class="card"><h3>Observability</h3><div class="stat small">Full traces</div></div>
+      </div>
+
+      <div class="section-title">Quick links</div>
+      <div class="grid">
+        <div class="card"><h3>Ask</h3><a href="chat.html">Open chat →</a></div>
+        <div class="card"><h3>Ingest</h3><a href="upload.html">Upload documents →</a></div>
+        <div class="card"><h3>Inspect</h3><a href="monitoring.html">View monitoring →</a></div>
+      </div>
+
+      <div class="notice">
+        This is a scaffold. API routers, services and pipeline stages are wired but
+        most business logic is intentionally left as typed placeholders.
+      </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/layout.js"></script>
+    <script>
+      renderLayout("home", "Home");
+    </script>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RAGWatcher — Chat</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <div class="chat">
+        <div id="messages" class="messages">
+          <div class="msg bot">
+            Ask a question about your knowledge base. Retrieval and generation are
+            scaffolded — replies will say so until the pipeline is implemented.
+          </div>
+        </div>
+        <div class="composer">
+          <textarea id="chat-input" placeholder="Ask anything…" rows="2"></textarea>
+          <button id="send-btn">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/chat.js"></script>
+    <script>
+      renderLayout("chat", "Chat");
+      initChat();
+    </script>
+  </body>
+</html>
